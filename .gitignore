@@ -1,24 +1,49 @@
-# Originalmaterial (Folien und Zip-Archive)
+# Publish the numbered course folders and the shared project files.
+/*
+!/[0-9][0-9]_*/
+!/.gitattributes
+!/.gitignore
+!/.vscode/
+!/requirements.txt
+
+# Keep course-folder READMEs local.
+[Rr][Ee][Aa][Dd][Mm][Ee]
+[Rr][Ee][Aa][Dd][Mm][Ee].*
+!/README.md
+
+# Exercise sheets, solutions and instructor materials
+exercise*
+solution*
+*_exercise*
+*_solution*
+_lokal/
 *.pdf
 *.zip
 
-# API-Keys
+# API keys
 .env
-
-# Lokale Notizen (nicht im Repo)
-_lokal/
+.env.*
+!/06_llm_examples_1/.env.example
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.cache/
 mein_env/
 .venv/
 venv/
 
-# Von den Beispielen erzeugte Dateien
+# Generated outputs
+outputs/
+output/
 *.png
 neue_daten.csv
 quotes.json
+
+# Keep LLM II materials local until publication.
+/09_llm_examples_2/*
+!/09_llm_examples_2/.gitkeep
 
 # Editor / OS
 .idea/

@@ -1,4 +1,5 @@
 {
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
     "python.terminal.useEnvFile": true,
     "python.terminal.executeInFileDir": true,
     "debug.internalConsoleOptions": "openOnSessionStart"

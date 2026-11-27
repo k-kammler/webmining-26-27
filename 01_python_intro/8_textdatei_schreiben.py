@@ -1,6 +1,6 @@
 # Eine Textdatei im Schreibmodus öffnen und Text hineinschreiben
 
-# Der with-Block stellt sicher, dass die Datei automatisch geschlossen wird, sobald der Block beendet ist – selbst wenn ein Fehler auftritt.
+# Der with-Block stellt sicher, dass die Datei automatisch geschlossen wird, sobald der Block beendet ist - selbst wenn ein Fehler auftritt.
 
 with open("beispiel.txt", "w", encoding="utf-8") as datei:
     datei.write("Dies ist die erste Zeile.\n")

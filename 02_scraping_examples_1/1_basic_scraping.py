@@ -9,7 +9,7 @@ if response.status_code == 200:
 
     # Irgendwie an den Hauptinhalt kommen ;-)
     main_content = html_content \
-        .split('<button data-action="hide-en-pointer" class="notice-banner__hide-link">Don’t show this again</button>.')[1] \
+        .split('<button data-action="hide-en-pointer" class="notice-banner__hide-link">Don\u2019t show this again</button>.')[1] \
         .split('<div class="ad ad--inread">')[0]
     
     print(main_content)

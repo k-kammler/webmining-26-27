@@ -1,40 +1,50 @@
-# Web Mining und Datenvisualisierung – Codebeispiele
+# Web Mining und Datenvisualisierung - Codebeispiele
 
 Codebeispiele zur Vorlesung **Web Mining und Datenvisualisierung** (JGU Mainz, Wintersemester 2026/27).
-Die Ordner sind in der Reihenfolge nummeriert, in der die Themen in der Vorlesung behandelt werden.
+Die Themenordner sind in der derzeitigen Lehrreihenfolge nummeriert.
+Die Zahlenpräfixe der Skripte geben die empfohlene Reihenfolge innerhalb der Ordner an.
+Die Seitenangaben beziehen sich auf die separat bereitgestellte Gesamtvorlesung.
 
 | Ordner | Thema | Folien |
 |---|---|---|
 | [01_python_intro](01_python_intro) | Python-Einführung: Variablen, Schleifen, Listen, Funktionen, Dateien, Pandas | 59 |
-| [02_scraping_1](02_scraping_1) | Web-Scraping I: HTML, Requests, CSS-Selektoren, Textextraktion (newspaper3k, boilerpy3) | 60–93 |
-| [03_scraping_2](03_scraping_2) | Web-Scraping II: User Agent, Throttling, robots.txt, AJAX mit Selenium | 94–117 |
-| [04_crawling_code](04_crawling_code) | Web-Crawling: Scrapy, NLTK (Tokens, N-Gramme) | 118–154 |
-| [05_api_examples](05_api_examples) | APIs: JSON und XML lesen, REST-Service mit Flask, Requests | 155–195 |
-| [06_llm_examples](06_llm_examples) | Große Sprachmodelle: KI-Chat der JGU über die API ansprechen | 253–294 |
-| [07_plots_examples](07_plots_examples) | Datenvisualisierung: Balken-, Kreis-, Linien-, Streudiagramm, Boxplot, Heatmap, Netzwerk, Sankey, Treemap, Landkarte, Streamlit | 313–350 |
+| [02_scraping_examples_1](02_scraping_examples_1) | Web-Scraping I: HTML, Requests, CSS-Selektoren, Textextraktion (newspaper3k, boilerpy3) | 60-93 |
+| [03_scraping_examples_2](03_scraping_examples_2) | Web-Scraping II: User Agent, Throttling, robots.txt, AJAX mit Selenium | 94-117 |
+| [04_crawling_code](04_crawling_code) | Web-Crawling: Scrapy, NLTK (Tokens, N-Gramme) | 118-154 |
+| [05_api_examples](05_api_examples) | APIs: JSON und XML lesen, REST-Service mit Flask, Requests | 155-195 |
+| [06_llm_examples_1](06_llm_examples_1) | Große Sprachmodelle I: API-Schlüssel, `.env`, Modellliste und erster Chat-Aufruf | 253-294 (Grundlagen) |
+| [07_ml_examples_1](07_ml_examples_1) | Machine Learning I mit Wetter- und Iris-Daten. k-Nearest Neighbors (kNN), Decision Tree (CART), Random Forest und K-Means. Optional Sentiment Analysis mit TextBlob und Text Classification mit TF-IDF | 196-221, 307-309 |
+| [08_ml_examples_2](08_ml_examples_2) | Machine Learning II. Vom Perceptron zum Neural Network für Iris, Training und Validierung. Ergänzende Beispiele zu Convolution, Max Pooling und Autoencodern | 222-252 |
+| [09_llm_examples_2](09_llm_examples_2) | Große Sprachmodelle II (Platzhalter) | 288-289 |
+| [10_plots_examples](10_plots_examples) | Datenvisualisierung: Balken-, Kreis-, Linien-, Streudiagramm, Boxplot, Heatmap, Netzwerk, Sankey, Treemap, Landkarte, Streamlit | 313-350 |
+
+Zum Einstieg in kNN auf Folie 204 die drei Nachbarn des grünen Punkts zählen.
+Im [Iris-Beispiel](07_ml_examples_1/2_knn_iris.py) übernimmt eine Blume aus den
+Testdaten seine Rolle. Das Skript zeigt ihre vier Messwerte in cm und die
+drei Trainingsblumen, deren Stimmen die Vorhersage ergeben (Iris-Code auf Folie 212).
 
 ## Einrichtung
 
-Virtual Environment anlegen und aktivieren:
+Die Beispiele wurden mit Python 3.12 getestet. Im Hauptordner die virtuelle Umgebung anlegen und aktivieren.
 
 ```bash
 # Windows
-python -m venv mein_env
-mein_env\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate
 # PowerShell meldet "Ausführung von Skripts ... deaktiviert"? Dann einmalig:
 # Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 # (alternativ die Eingabeaufforderung/cmd verwenden)
 
 # Mac / Linux
 # Ubuntu/Debian: falls venv fehlt, vorher: sudo apt install python3-venv
-python3 -m venv mein_env
-source mein_env/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-Alle benötigten Pakete installieren:
+Alle Pakete für die Beispiele einschließlich TensorFlow für ML II installieren.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 Die Skripte am besten aus dem jeweiligen Ordner heraus starten, damit Dateien wie `gehalt.csv` oder `beispiel.txt` gefunden werden:
@@ -47,12 +57,14 @@ python 1_variablen.py
 ## Hinweise zu einzelnen Beispielen
 
 - **01_python_intro/12_argv.py** erwartet zwei Zahlen als Argumente: `python 12_argv.py 3 9`
-- **02_scraping_1/test.html** ist ein einfaches HTML-Grundgerüst (mit `<div>` und `<span>`) zum Öffnen im Browser bzw. in den DevTools.
-- **02_scraping_1/7_extract_mac.py** ist eine Variante von `6_extract.py` für Macs, auf denen der SSL-Zertifikatsfehler auftritt.
-- **03_scraping_2** (Selenium): Google Chrome muss installiert sein. Zum Einstieg in Selenium zuerst `5_min_selenium.py` ausführen. Die NYT-Beispiele (`4_basic_nyt.py`, `6_ajax_nyt.py`) können vom Bot-Schutz der NYT blockiert werden (Status 403 bzw. Captcha im Browserfenster). Dann später erneut versuchen. Dasselbe Prinzip ohne Bot-Schutz zeigt `7_ajax_webscrapingdev.py` (Übungsseite web-scraping.dev). `2_throttling.py` läuft ca. 2 Minuten (10 Anfragen mit 5–20 s Pause).
-- **04_crawling_code**: Die Scrapy-Spider werden mit `scrapy runspider example_crawler_1.py -O quotes.json` gestartet (großes `-O` überschreibt die Datei; mit kleinem `-o` wird angehängt und die JSON-Datei ist ab dem zweiten Lauf ungültig). `scrapy crawl quotes` funktioniert nur in einem mit `scrapy startproject` angelegten Projekt. Für `nlp_example.py` beim ersten Start die beiden `nltk.download(...)`-Zeilen einkommentieren.
-- **05_api_examples**: Zuerst `python flask_example.py` starten (läuft auf `http://127.0.0.1:5000`, beenden mit Strg+C), dann in einem zweiten Terminal (dort ebenfalls das venv aktivieren) `python requests_example.py` ausführen. Neu angelegte Studierende liegen nur im Speicher und sind nach einem Neustart weg. Zum Testen mit curl: `curl -H "Accept: application/json" http://127.0.0.1:5000/students/1`. In der Windows-PowerShell `curl.exe` statt `curl` schreiben: `curl` ist dort ein Alias für `Invoke-WebRequest`, das keinen Accept-Header sendet (Antwort 406 Not Acceptable); alternativ `Invoke-RestMethod -Headers @{Accept="application/json"} http://127.0.0.1:5000/students/1`.
-- **06_llm_examples**: Einen API-Key unter [ki-chat.uni-mainz.de](https://ki-chat.uni-mainz.de) erzeugen und im Hauptordner des Repos eine Datei `.env` mit der Zeile `KI_CHAT_API_KEY=...` anlegen (mit einem Texteditor, z.B. VS Code, nicht mit `echo ... > .env` in der Windows-PowerShell, die speichert UTF-16). Die Datei wird von `python-dotenv` gelesen und ist per `.gitignore` vom Commit ausgeschlossen. Den eigenen Key bitte nie committen. Die verfügbaren Modell-IDs zeigt `python llm_models_example.py`.
-- **07_plots_examples** unter Linux (Ubuntu/Debian): Damit `plt.show()` ein Fenster öffnet, einmalig `sudo apt install python3-tk` installieren. Ohne Tkinter wird nur die PNG-Datei gespeichert.
-- **07_plots_examples/map.py** lädt die Erdbebendaten aus dem Internet. Für `fig.write_image(...)` braucht kaleido einen installierten Chrome (oder Chromium/Edge). Falls keiner vorhanden ist, einmalig `plotly_get_chrome` im aktivierten Environment ausführen.
-- **07_plots_examples/gui_example.py** wird mit `streamlit run gui_example.py` gestartet. Beim allerersten Start fragt Streamlit im Terminal nach einer E-Mail-Adresse – das Feld leer lassen und Enter drücken. Danach öffnet sich die App im Browser (http://localhost:8501); beenden mit Strg+C.
+- **02_scraping_examples_1/test.html** ist ein einfaches HTML-Grundgerüst (mit `<div>` und `<span>`) zum Öffnen im Browser bzw. in den DevTools.
+- **02_scraping_examples_1/7_extract_mac.py** ist eine Variante von `6_extract.py` für Macs, auf denen der SSL-Zertifikatsfehler auftritt.
+- **03_scraping_examples_2** (Selenium): Google Chrome muss installiert sein. Zum Einstieg in Selenium zuerst `5_min_selenium.py` ausführen. Die NYT-Beispiele (`4_basic_nyt.py`, `6_ajax_nyt.py`) können vom Bot-Schutz der NYT blockiert werden (Status 403 bzw. Captcha im Browserfenster). Dann später erneut versuchen. Dasselbe Prinzip ohne Bot-Schutz zeigt `7_ajax_webscrapingdev.py` (Übungsseite web-scraping.dev). `2_throttling.py` läuft ca. 2 Minuten (10 Anfragen mit 5-20 s Pause).
+- **04_crawling_code**: Die Scrapy-Spider werden mit `scrapy runspider 3_example_crawler_1.py -O quotes.json` gestartet (großes `-O` überschreibt die Datei; mit kleinem `-o` wird angehängt und die JSON-Datei ist ab dem zweiten Lauf ungültig). `scrapy crawl quotes` funktioniert nur in einem mit `scrapy startproject` angelegten Projekt. Für `1_nlp_example.py` beim ersten Start die beiden `nltk.download(...)`-Zeilen einkommentieren.
+- **05_api_examples**: Zuerst `python 3_flask_example.py` starten (läuft auf `http://127.0.0.1:5000`, beenden mit Strg+C), dann in einem zweiten Terminal (dort ebenfalls das venv aktivieren) `python 4_requests_example.py` ausführen. Neu angelegte Studierende liegen nur im Speicher und sind nach einem Neustart weg. Zum Testen mit curl: `curl -H "Accept: application/json" http://127.0.0.1:5000/students/1`. In der Windows-PowerShell `curl.exe` statt `curl` schreiben: `curl` ist dort ein Alias für `Invoke-WebRequest`, das keinen Accept-Header sendet (Antwort 406 Not Acceptable); alternativ `Invoke-RestMethod -Headers @{Accept="application/json"} http://127.0.0.1:5000/students/1`.
+- **06_llm_examples_1** - Den persönlichen JGU-Schlüssel in der `.env` im Hauptordner unter `KI_CHAT_API_KEY` eintragen. Dafür bei Bedarf die [Vorlage](06_llm_examples_1/.env.example) kopieren. Das erste Skript ruft die Modellliste ab, das zweite sendet eine Chatnachricht.
+- **ML I** - Die Beispiele 1-4 führen von den Daten über kNN und Decision Tree zum Vergleich mit Random Forest auf Folie 212. Beispiel 6 gruppiert dieselben Blumen mit K-Means. Das optionale TF-IDF-Beispiel lädt beim ersten Start die Texte aus 20 Newsgroups herunter.
+- **ML II** - In den Beispielen 1-3 erst eine Vorhersage berechnen, dann ein Gewicht korrigieren und schließlich das [Iris-Netz von Folie 243](08_ml_examples_2/3_neural_network_iris.py) trainieren. Die Beispiele 4-6 vertiefen bei Interesse Learning Curves, Convolution und Autoencoder.
+- **10_plots_examples** unter Linux (Ubuntu/Debian): Damit `plt.show()` ein Fenster öffnet, einmalig `sudo apt install python3-tk` installieren. Ohne Tkinter wird nur die PNG-Datei gespeichert.
+- **10_plots_examples/10_map.py** lädt die Erdbebendaten aus dem Internet. Für `fig.write_image(...)` braucht kaleido einen installierten Chrome (oder Chromium/Edge). Falls keiner vorhanden ist, einmalig `plotly_get_chrome` im aktivierten Environment ausführen.
+- **10_plots_examples/14_gui_example.py** wird mit `streamlit run 14_gui_example.py` gestartet. Beim allerersten Start fragt Streamlit im Terminal nach einer E-Mail-Adresse - das Feld leer lassen und Enter drücken. Danach öffnet sich die App im Browser (http://localhost:8501); beenden mit Strg+C.

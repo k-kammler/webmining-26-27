@@ -22,13 +22,22 @@ nltk
 flask
 flask-accept
 
-# 06 LLMs
+# 06 + 09 LLMs
 python-dotenv
 
-# 07 Datenvisualisierung
+# 07 + 08 Machine Learning
+scikit-learn==1.9.1
+textblob==0.20.1
+deep-translator==1.11.4
+tensorflow==2.21.0
+
+# 10 Datenvisualisierung
 matplotlib
 networkx
 plotly
 kaleido
 squarify
 streamlit
+
+# PDF-Verarbeitung
+PyMuPDF==1.27.1

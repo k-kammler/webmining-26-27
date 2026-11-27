@@ -6,7 +6,7 @@ import requests
 from dotenv import load_dotenv
 
 url = "https://ki-chat.uni-mainz.de/api/chat/completions"
-model = "deepseek-v4.1-flash"  # Verfügbare Modell-IDs liefert llm_models_example.py
+model = "deepseek-v4.1-flash"  # Verfügbare Modell-IDs liefert 1_llm_models_example.py
 
 # API Key kann auf ki-chat.uni-mainz.de generiert werden
 # und wird in der Datei .env abgelegt: KI_CHAT_API_KEY=...
