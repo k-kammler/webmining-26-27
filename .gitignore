@@ -5,6 +5,7 @@
 !/.gitignore
 !/.vscode/
 !/requirements.txt
+!/requirements-ml.txt
 
 # Keep course-folder READMEs local.
 [Rr][Ee][Aa][Dd][Mm][Ee]

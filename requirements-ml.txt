@@ -1,0 +1,7 @@
+# Vollständige Installation einschließlich ML II, Beispiele 3, 4 und 6.
+# Aus dem Hauptordner: python -m pip install -r requirements-ml.txt
+-r requirements.txt
+
+# Eine passende stabile TensorFlow-2-Version wählen lassen.
+# Falls es für Python/Plattform kein Paket gibt: Hinweise in README.md beachten.
+tensorflow>=2.16,<3

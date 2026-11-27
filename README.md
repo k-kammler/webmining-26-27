@@ -25,10 +25,19 @@ drei Trainingsblumen, deren Stimmen die Vorhersage ergeben (Iris-Code auf Folie 
 
 ## Einrichtung
 
-Die Beispiele wurden mit Python 3.12 getestet. Im Hauptordner die virtuelle Umgebung anlegen und aktivieren.
+Die Beispiele wurden mit Python 3.12 getestet. Die Basisinstallation legt keine
+exakten Paketversionen fest: pip wählt innerhalb der angegebenen Versionsgrenzen
+Versionen, die zur verwendeten Python-Version passen. Das erweitert die Kompatibilität,
+garantiert aber nicht, dass jedes Paket
+auf jeder Python-Version und Plattform verfügbar ist. Für den vollständigen Kurs
+einschließlich TensorFlow sind derzeit Python 3.12 oder 3.13 geeignet.
+
+Im Hauptordner die virtuelle Umgebung anlegen und aktivieren. Sie verwendet die
+Python-Version, mit der sie erstellt wird; die Aktivierung ändert diese Version nicht.
 
 ```bash
 # Windows
+python --version
 python -m venv .venv
 .venv\Scripts\activate
 # PowerShell meldet "Ausführung von Skripts ... deaktiviert"? Dann einmalig:
@@ -37,15 +46,52 @@ python -m venv .venv
 
 # Mac / Linux
 # Ubuntu/Debian: falls venv fehlt, vorher: sudo apt install python3-venv
+python3 --version
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Alle Pakete für die Beispiele einschließlich TensorFlow für ML II installieren.
+Die Basispakete für Python, Scraping, Crawling, APIs, LLM-Aufrufe, ML I und
+Visualisierung installieren. Auch ML II, Beispiele 1, 2 und 5, benötigen nur diese Pakete.
 
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+Für **ML II, Beispiele 3, 4 und 6**, zusätzlich TensorFlow installieren. Die folgende
+Datei enthält auch die Basispakete und kann daher direkt für den vollständigen Kurs
+verwendet werden:
+
+```bash
+python -m pip install -r requirements-ml.txt
+```
+
+TensorFlow ist separat aufgeführt, damit ein fehlendes TensorFlow-Paket die übrigen
+Themen nicht blockiert. Es wird eine passende stabile Version aus der 2.x-Reihe
+gewählt; Vorabversionen werden nicht ausdrücklich angefordert.
+
+**Bei „No matching distribution found for tensorflow“:** Für die verwendete
+Kombination aus Python-Version und Plattform gibt es möglicherweise kein passendes
+Paket. Stand November 2026 unterstützt TensorFlow 2.21 Python 3.10–3.13;
+für Python 3.14 werden derzeit nur Vorabversionen angeboten. Aktuelle Angaben stehen
+in der [TensorFlow-Kompatibilitätstabelle](https://www.tensorflow.org/install/source_windows#tested_build_configurations)
+und bei den [verfügbaren Paketen](https://pypi.org/project/tensorflow/#files).
+Die Basisinstallation kann unabhängig davon genutzt werden.
+
+Für die TensorFlow-Beispiele bei Bedarf eine **zusätzliche** Umgebung mit einem
+unterstützten Python erstellen, z. B. unter Windows mit installiertem Python-Launcher:
+
+```powershell
+py -3.13 -m venv .venv-ml2
+.\.venv-ml2\Scripts\python.exe -m pip install -r requirements-ml.txt
+```
+
+Ohne `py` stattdessen den vollständigen Pfad zum gewünschten Python-Interpreter
+verwenden; unter macOS/Linux beispielsweise `python3.13 -m venv .venv-ml2` und
+`.venv-ml2/bin/python -m pip install -r requirements-ml.txt`.
+In VS Code anschließend **Python: Select Interpreter** öffnen und die gewünschte
+Umgebung auswählen. Ein pip-Update allein macht ein für diese Python-Version
+fehlendes TensorFlow-Paket nicht verfügbar.
 
 Die Skripte am besten aus dem jeweiligen Ordner heraus starten, damit Dateien wie `gehalt.csv` oder `beispiel.txt` gefunden werden:
 
@@ -64,7 +110,7 @@ python 1_variablen.py
 - **05_api_examples**: Zuerst `python 3_flask_example.py` starten (läuft auf `http://127.0.0.1:5000`, beenden mit Strg+C), dann in einem zweiten Terminal (dort ebenfalls das venv aktivieren) `python 4_requests_example.py` ausführen. Neu angelegte Studierende liegen nur im Speicher und sind nach einem Neustart weg. Zum Testen mit curl: `curl -H "Accept: application/json" http://127.0.0.1:5000/students/1`. In der Windows-PowerShell `curl.exe` statt `curl` schreiben: `curl` ist dort ein Alias für `Invoke-WebRequest`, das keinen Accept-Header sendet (Antwort 406 Not Acceptable); alternativ `Invoke-RestMethod -Headers @{Accept="application/json"} http://127.0.0.1:5000/students/1`.
 - **06_llm_examples_1** - Den persönlichen JGU-Schlüssel in der `.env` im Hauptordner unter `KI_CHAT_API_KEY` eintragen. Dafür bei Bedarf die [Vorlage](06_llm_examples_1/.env.example) kopieren. Das erste Skript ruft die Modellliste ab, das zweite sendet eine Chatnachricht.
 - **ML I** - Die Beispiele 1-4 führen von den Daten über kNN und Decision Tree zum Vergleich mit Random Forest auf Folie 212. Beispiel 6 gruppiert dieselben Blumen mit K-Means. Das optionale TF-IDF-Beispiel lädt beim ersten Start die Texte aus 20 Newsgroups herunter.
-- **ML II** - In den Beispielen 1-3 erst eine Vorhersage berechnen, dann ein Gewicht korrigieren und schließlich das [Iris-Netz von Folie 243](08_ml_examples_2/3_neural_network_iris.py) trainieren. Die Beispiele 4-6 vertiefen bei Interesse Learning Curves, Convolution und Autoencoder.
+- **ML II** - In den Beispielen 1-3 erst eine Vorhersage berechnen, dann ein Gewicht korrigieren und schließlich das [Iris-Netz von Folie 243](08_ml_examples_2/3_neural_network_iris.py) trainieren. Die Beispiele 4-6 vertiefen bei Interesse Learning Curves, Convolution und Autoencoder. Für die Beispiele 3, 4 und 6 wird TensorFlow aus `requirements-ml.txt` benötigt (Installation siehe oben).
 - **10_plots_examples** unter Linux (Ubuntu/Debian): Damit `plt.show()` ein Fenster öffnet, einmalig `sudo apt install python3-tk` installieren. Ohne Tkinter wird nur die PNG-Datei gespeichert.
 - **10_plots_examples/10_map.py** lädt die Erdbebendaten aus dem Internet. Für `fig.write_image(...)` braucht kaleido einen installierten Chrome (oder Chromium/Edge). Falls keiner vorhanden ist, einmalig `plotly_get_chrome` im aktivierten Environment ausführen.
 - **10_plots_examples/14_gui_example.py** wird mit `streamlit run 14_gui_example.py` gestartet. Beim allerersten Start fragt Streamlit im Terminal nach einer E-Mail-Adresse - das Feld leer lassen und Enter drücken. Danach öffnet sich die App im Browser (http://localhost:8501); beenden mit Strg+C.

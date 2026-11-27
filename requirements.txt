@@ -1,3 +1,6 @@
+# Basisinstallation: pip wählt zur Python-Version passende Paketversionen.
+# TensorFlow für ML II separat: requirements-ml.txt (siehe README.md).
+
 # 01 Python-Einführung
 numpy
 pandas
@@ -26,10 +29,9 @@ flask-accept
 python-dotenv
 
 # 07 + 08 Machine Learning
-scikit-learn==1.9.1
-textblob==0.20.1
-deep-translator==1.11.4
-tensorflow==2.21.0
+scikit-learn<2
+textblob<1
+deep-translator<2
 
 # 10 Datenvisualisierung
 matplotlib
@@ -40,4 +42,4 @@ squarify
 streamlit
 
 # PDF-Verarbeitung
-PyMuPDF==1.27.1
+PyMuPDF<2
