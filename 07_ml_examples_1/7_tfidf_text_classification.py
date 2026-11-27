@@ -9,13 +9,16 @@ articles = fetch_20newsgroups(
     subset="all", categories=["sci.space", "sci.electronics", "talk.religion.misc"],
     remove=("headers", "footers", "quotes"),
 )
+texts = articles.data  # Rohtexte; daraus werden unten die Merkmale X.
+y = articles.target  # y: Newsgroup pro Text (Ziel, als Zahl codiert).
 train_texts, test_texts, y_train, y_test = train_test_split(
-    articles.data, articles.target, test_size=0.3, random_state=42, stratify=articles.target
+    texts, y, test_size=0.3, random_state=42, stratify=y
 )
 
 # Bei Iris war jede Spalte ein Messwert. Hier ist jede Spalte ein Wort.
 # TF-IDF gewichtet Wörter höher, die in einem Beitrag häufig, im gesamten Korpus selten sind.
 vectorizer = TfidfVectorizer(stop_words="english")
+# X_train und X_test enthalten die Wortgewichte (Merkmale) der Texte.
 X_train = vectorizer.fit_transform(train_texts)
 X_test = vectorizer.transform(test_texts)  # Dasselbe Vokabular für neue Texte verwenden.
 

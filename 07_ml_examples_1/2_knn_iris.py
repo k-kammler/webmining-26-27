@@ -5,12 +5,12 @@ from sklearn.neighbors import KNeighborsClassifier
 
 # Für jede Iris-Blume wurden Länge und Breite von Kelchblatt und Kronblatt in cm gemessen.
 iris = load_iris(as_frame=True)
-measurements = iris.data
-species = iris.target_names[iris.target]
+X = iris.data  # X: vier Messwerte pro Blume (Merkmale).
+y = iris.target_names[iris.target]  # y: Blumenart pro Blume (Ziel).
 # 70 % der Blumen dienen als bekannte Beispiele. 30 % bleiben zum Prüfen übrig.
 # stratify erhält die Artenverteilung, der feste Zufallsstart macht die Auswahl wiederholbar.
 X_train, X_test, y_train, y_test = train_test_split(
-    measurements, species, test_size=0.3, random_state=42, stratify=species
+    X, y, test_size=0.3, random_state=42, stratify=y
 )
 
 # Wie auf Folie 212: k gibt an, wie viele Nachbarn abstimmen.

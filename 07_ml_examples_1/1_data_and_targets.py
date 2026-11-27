@@ -15,7 +15,9 @@ print(weather.to_string(index=False))
 # Auf Folie 212 ist jede Zeile eine Blume. Die vier Merkmale sind Länge und
 # Breite von Kelchblatt (sepal) und Kronblatt (petal) in cm. Das Ziel ist die Art.
 iris = load_iris(as_frame=True)
-flowers = iris.data.copy()
-flowers["Art"] = iris.target_names[iris.target]
+X = iris.data  # X: vier Messwerte pro Blume (Merkmale).
+y = iris.target_names[iris.target]  # y: Blumenart pro Blume (Ziel).
+flowers = X.copy()
+flowers["Art"] = y
 # Zwei echte Blumen pro Art genügen, um die Tabelle zu lesen.
 print(flowers.groupby("Art", sort=False).head(2).to_string(index=False))
